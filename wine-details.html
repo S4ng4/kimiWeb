@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Details - Gran Caffè L'Aquila</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="wine-details-page">
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container-fluid">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="https://images.unsplash.com/photo-1557696756-627762f4d9a5?w=60&h=60&fit=crop&crop=center" alt="GCA Logo" class="logo">
+                    <div class="logo-text">
+                        <h1>Gran Caffè L'Aquila</h1>
+                        <p>Wine Collection</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="wines.html" class="nav-link">
+                        <i class="fas fa-wine-glass"></i>
+                        <span>Wines</span>
+                    </a>
+                    <a href="regions.html" class="nav-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Regions</span>
+                    </a>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-container">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="wines.html">Wines</a></li>
+                <li class="breadcrumb-item active" id="wineBreadcrumb">Wine Details</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Wine Details Content -->
+    <main class="wine-details-main">
+        <div class="container">
+            <div class="wine-details-container">
+                <!-- Wine Header -->
+                <div class="wine-header">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="wine-info">
+                                <h1 class="wine-name" id="wineName">Loading...</h1>
+                                <div class="wine-producer" id="wineProducer">Loading...</div>
+                                <div class="wine-vintage" id="wineVintage">Loading...</div>
+                                <div class="wine-region" id="wineRegion">Loading...</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="wine-price-container">
+                                <div class="wine-price" id="winePrice">Loading...</div>
+                                <div class="wine-type-badge" id="wineType">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wine Details Grid -->
+                <div class="wine-details-grid">
+                    <div class="row">
+                        <!-- Wine Image & Basic Info -->
+                        <div class="col-lg-5">
+                            <div class="wine-image-container">
+                                <img id="wineImage" src="https://images.unsplash.com/photo-1506377247379-2e1f3a2d6e34?w=500&h=700&fit=crop" alt="Wine bottle" class="wine-image">
+                                <div class="wine-badges">
+                                    <span class="organic-badge" id="organicBadge" style="display: none;">
+                                        <i class="fas fa-leaf"></i> Organic
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wine Details -->
+                        <div class="col-lg-7">
+                            <div class="wine-details-content">
+                                <!-- Description -->
+                                <div class="detail-section">
+                                    <h3 class="detail-title">Description</h3>
+                                    <p class="wine-description" id="wineDescription">Loading...</p>
+                                </div>
+
+                                <!-- Wine Specifications -->
+                                <div class="detail-section">
+                                    <h3 class="detail-title">Specifications</h3>
+                                    <div class="specs-grid">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Alcohol Content:</span>
+                                            <span class="spec-value" id="alcoholContent">Loading...</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Varietals:</span>
+                                            <span class="spec-value" id="varietals">Loading...</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Aging:</span>
+                                            <span class="spec-value" id="aging">Loading...</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Soil:</span>
+                                            <span class="spec-value" id="soil">Loading...</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Elevation:</span>
+                                            <span class="spec-value" id="elevation">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="action-buttons">
+                                    <button class="btn btn-primary" onclick="window.history.back()">
+                                        <i class="fas fa-arrow-left"></i> Back to Wines
+                                    </button>
+                                    <button class="btn btn-outline-secondary" onclick="shareWine()">
+                                        <i class="fas fa-share"></i> Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Wines Section -->
+                <section class="recommended-section">
+                    <div class="section-header">
+                        <h3 class="section-title">You Might Also Like</h3>
+                        <p class="section-subtitle">Discover similar wines from our collection</p>
+                    </div>
+                    
+                    <div class="recommended-grid" id="recommendedWines">
+                        <!-- Recommended wines will be populated dynamically -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Gran Caffè L'Aquila</h4>
+                    <p>Italian Wine Excellence Since 2020</p>
+                </div>
+                <div class="footer-section">
+                    <p>&copy; 2025 Gran Caffè L'Aquila. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="wine-details.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Collection - Gran Caffè L'Aquila</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="wines-page">
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container-fluid">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="https://images.unsplash.com/photo-1557696756-627762f4d9a5?w=60&h=60&fit=crop&crop=center" alt="GCA Logo" class="logo">
+                    <div class="logo-text">
+                        <h1>Gran Caffè L'Aquila</h1>
+                        <p>Wine Collection</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="wines.html" class="nav-link active">
+                        <i class="fas fa-wine-glass"></i>
+                        <span>Wines</span>
+                    </a>
+                    <a href="regions.html" class="nav-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Regions</span>
+                    </a>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-container">
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active">Wines</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="wines-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Wine Collection</h1>
+                <p class="page-subtitle">Discover our curated selection of premium Italian wines</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="filter-group">
+                            <label for="categoryFilter">Category</label>
+                            <select id="categoryFilter" class="form-select">
+                                <option value="">All Categories</option>
+                                <option value="VINI BIANCHI E ROSATI">White & Rosé Wines</option>
+                                <option value="VINI ROSSI">Red Wines</option>
+                                <option value="SPUMANTI">Sparkling Wines</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="filter-group">
+                            <label for="regionFilter">Region</label>
+                            <select id="regionFilter" class="form-select">
+                                <option value="">All Regions</option>
+                                <option value="SICILIA">Sicilia</option>
+                                <option value="TOSCANA">Toscana</option>
+                                <option value="PIEMONTE">Piemonte</option>
+                                <option value="VENETO">Veneto</option>
+                                <option value="LOMBARDIA">Lombardia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="filter-group">
+                            <label for="priceFilter">Price Range</label>
+                            <select id="priceFilter" class="form-select">
+                                <option value="">All Prices</option>
+                                <option value="0-50">Under €50</option>
+                                <option value="50-100">€50 - €100</option>
+                                <option value="100-200">€100 - €200</option>
+                                <option value="200+">Over €200</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="filter-group">
+                            <label for="searchInput">Search</label>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Search wines...">
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button id="clearFilters" class="btn btn-outline-secondary">
+                        <i class="fas fa-times"></i> Clear Filters
+                    </button>
+                    <div class="results-count" id="resultsCount">
+                        Showing all wines
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wines Grid -->
+            <div class="wines-grid" id="winesGrid">
+                <!-- Wines will be populated dynamically -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container" id="loadMoreContainer">
+                <button id="loadMoreBtn" class="btn btn-primary">
+                    Load More Wines
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Gran Caffè L'Aquila</h4>
+                    <p>Italian Wine Excellence Since 2020</p>
+                </div>
+                <div class="footer-section">
+                    <p>&copy; 2025 Gran Caffè L'Aquila. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="wines.js"></script>
+</body>
+</html>
